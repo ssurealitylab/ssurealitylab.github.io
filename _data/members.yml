@@ -315,6 +315,7 @@ alumni:
   former_ms_students:
   - name: "Byungkwan Chae"
     name_ko: "채병관"
+    aliases: ["ByungKwan Chae"]   # spelling used in papers/news; feeds the Achievements box
     email: "silencechae75@gmail.com"
     university: "Media, Soongsil University, B.S."
     research: "Mobile AI, Augmented Reality"
@@ -343,6 +344,7 @@ alumni:
 
   - name: "Hyunsuh Koh"
     name_ko: "고현서"
+    aliases: ["Hyunseo Koh"]   # spelling used in papers/news; feeds the Achievements box
     email: "por1329@naver.com"
     research: "Multimodal Learning, Representation Learning"
     photo: "assets/img/members/hyunsuh_kho.jpg"

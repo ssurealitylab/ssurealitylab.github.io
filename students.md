@@ -64,52 +64,7 @@ keywords: Reality Lab students, 리얼리티랩 학생, Soongsil University, 숭
         <p class="modal-research"><strong>Research:</strong> {{ student.research }}</p>
         {% endif %}
 
-        {% assign phd_news_achievements = "" | split: "" %}
-        {% assign phd_pub_achievements = "" | split: "" %}
-
-        {% for news_item in site.data.news.news %}
-          {% if news_item.participants contains student.name %}
-            {% unless news_item.title contains "Paper Acceptance" %}
-              {% assign year = news_item.date | slice: 0, 4 %}
-              {% assign news_text = news_item.title | append: " (" | append: year | append: ")" %}
-              {% assign phd_news_achievements = phd_news_achievements | push: news_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% for pub in site.data.publications.publications %}
-          {% if pub.authors contains student.name %}
-            {% unless pub.type == "workshop" and pub.status == "award" %}
-              {% assign venue_clean = pub.venue_short | replace: "25", "" | replace: "24", "" | replace: "23", "" | replace: "22", "" | replace: "21", "" | replace: "20", "" %}
-              {% assign pub_text = pub.title | append: " - " | append: venue_clean | append: " " | append: pub.year %}
-              {% assign phd_pub_achievements = phd_pub_achievements | push: pub_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% if phd_news_achievements.size > 0 or phd_pub_achievements.size > 0 %}
-        <div class="modal-achievements">
-          <strong>Achievements:</strong>
-
-          {% if phd_news_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Awards & Activities</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in phd_news_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-
-          {% if phd_pub_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Publications</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in phd_pub_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        {% endif %}
+        {% include member_achievements.html person=student %}
 
         <div class="modal-social">
           {% if student.github and student.github != "" %}
@@ -186,57 +141,7 @@ keywords: Reality Lab students, 리얼리티랩 학생, Soongsil University, 숭
         <p class="modal-research"><strong>Research:</strong> {{ student.research }}</p>
         {% endif %}
 
-        {% comment %} Auto-generate achievements from news and publications {% endcomment %}
-        {% assign news_achievements = "" | split: "" %}
-        {% assign pub_achievements = "" | split: "" %}
-
-        {% comment %} Collect news achievements (exclude paper acceptances - handled in publications) {% endcomment %}
-        {% for news_item in site.data.news.news %}
-          {% if news_item.participants contains student.name %}
-            {% unless news_item.title contains "Paper Acceptance" %}
-              {% assign year = news_item.date | slice: 0, 4 %}
-              {% assign news_text = news_item.title | append: " (" | append: year | append: ")" %}
-              {% assign news_achievements = news_achievements | push: news_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% comment %} Collect publication achievements (exclude awards/challenges - already in news) {% endcomment %}
-        {% for pub in site.data.publications.publications %}
-          {% if pub.authors contains student.name %}
-            {% comment %} Skip workshop-type awards (they're in news section) {% endcomment %}
-            {% unless pub.type == "workshop" and pub.status == "award" %}
-              {% comment %} Remove year suffix from venue_short (e.g., CVPR25 -> CVPR) {% endcomment %}
-              {% assign venue_clean = pub.venue_short | replace: "25", "" | replace: "24", "" | replace: "23", "" | replace: "22", "" | replace: "21", "" | replace: "20", "" %}
-              {% assign pub_text = pub.title | append: " - " | append: venue_clean | append: " " | append: pub.year %}
-              {% assign pub_achievements = pub_achievements | push: pub_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% if news_achievements.size > 0 or pub_achievements.size > 0 %}
-        <div class="modal-achievements">
-          <strong>Achievements:</strong>
-
-          {% if news_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Awards & Activities</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in news_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-
-          {% if pub_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Publications</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in pub_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        {% endif %}
+        {% include member_achievements.html person=student %}
 
         <div class="modal-social">
           {% if student.github and student.github != "" %}
@@ -313,57 +218,7 @@ keywords: Reality Lab students, 리얼리티랩 학생, Soongsil University, 숭
         <p class="modal-research"><strong>Research:</strong> {{ intern.research }}</p>
         {% endif %}
 
-        {% comment %} Auto-generate achievements from news and publications {% endcomment %}
-        {% assign intern_news_achievements = "" | split: "" %}
-        {% assign intern_pub_achievements = "" | split: "" %}
-
-        {% comment %} Collect news achievements (exclude paper acceptances - handled in publications) {% endcomment %}
-        {% for news_item in site.data.news.news %}
-          {% if news_item.participants contains intern.name %}
-            {% unless news_item.title contains "Paper Acceptance" %}
-              {% assign year = news_item.date | slice: 0, 4 %}
-              {% assign news_text = news_item.title | append: " (" | append: year | append: ")" %}
-              {% assign intern_news_achievements = intern_news_achievements | push: news_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% comment %} Collect publication achievements (exclude awards/challenges - already in news) {% endcomment %}
-        {% for pub in site.data.publications.publications %}
-          {% if pub.authors contains intern.name %}
-            {% comment %} Skip workshop-type awards (they're in news section) {% endcomment %}
-            {% unless pub.type == "workshop" and pub.status == "award" %}
-              {% comment %} Remove year suffix from venue_short (e.g., CVPR25 -> CVPR) {% endcomment %}
-              {% assign venue_clean = pub.venue_short | replace: "25", "" | replace: "24", "" | replace: "23", "" | replace: "22", "" | replace: "21", "" | replace: "20", "" %}
-              {% assign pub_text = pub.title | append: " - " | append: venue_clean | append: " " | append: pub.year %}
-              {% assign intern_pub_achievements = intern_pub_achievements | push: pub_text %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-
-        {% if intern_news_achievements.size > 0 or intern_pub_achievements.size > 0 %}
-        <div class="modal-achievements">
-          <strong>Achievements:</strong>
-
-          {% if intern_news_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Awards & Activities</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in intern_news_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-
-          {% if intern_pub_achievements.size > 0 %}
-          <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Publications</p>
-          <ul style="margin-top: 5px;">
-          {% for achievement in intern_pub_achievements %}
-            <li>{{ achievement }}</li>
-          {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        {% endif %}
+        {% include member_achievements.html person=intern %}
 
         <div class="modal-social">
           {% if intern.github and intern.github != "" %}

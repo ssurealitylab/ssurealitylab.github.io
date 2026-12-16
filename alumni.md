@@ -74,6 +74,7 @@ keywords: Reality Lab alumni, 리얼리티랩 졸업생, Soongsil University, �
         {% if alumnus.period %}
         <p class="modal-period"><strong>Period:</strong> {{ alumnus.period }}</p>
         {% endif %}
+        {% include member_achievements.html person=alumnus %}
         <div class="modal-social">
           {% if alumnus.github and alumnus.github != "" %}
           <a href="{{ alumnus.github }}" target="_blank" title="GitHub">
@@ -152,6 +153,7 @@ keywords: Reality Lab alumni, 리얼리티랩 졸업생, Soongsil University, �
         {% if alumnus.period %}
         <p class="modal-period"><strong>Period:</strong> {{ alumnus.period }}</p>
         {% endif %}
+        {% include member_achievements.html person=alumnus %}
         <div class="modal-social">
           {% if alumnus.github and alumnus.github != "" %}
           <a href="{{ alumnus.github }}" target="_blank" title="GitHub">
@@ -352,25 +354,90 @@ h2:first-of-type {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
+  /* !important: _includes/head.html forces every div transparent (dark-mode guard) */
+  background-color: rgba(0, 0, 0, 0.8) !important;
   justify-content: center;
   align-items: center;
 }
 
+/* Same modal box as students.md: grows with its content up to 80vh, and only
+   the Achievements list scrolls when it is longer than that. */
 .modal-content {
-  background: white;
-  width: 450px;
-  height: 450px;
+  background: white !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+  width: 500px;
+  max-width: calc(100vw - 32px);
+  max-height: 80vh;
   border-radius: 20px;
   padding: 40px;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: modalSlideIn 0.3s ease-out;
+  overflow-y: auto;
+}
+
+.modal-content > * {
+  flex-shrink: 0;
+}
+
+.member-modal .modal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.member-modal .modal-info > * {
+  flex-shrink: 0;
+}
+
+.member-modal .modal-achievements {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-achievements {
+  text-align: left;
+  margin-bottom: 25px;
+  margin-top: 20px;
+  width: 100%;
+  overflow-x: hidden;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  word-wrap: break-word;
+}
+
+.modal-achievements strong {
+  color: #2c3e50;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.modal-achievements ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.modal-achievements li {
+  color: #495057;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 @keyframes modalSlideIn {
@@ -453,6 +520,10 @@ h2:first-of-type {
   
   .member-name {
     font-size: 1.2rem;
+  }
+
+  .modal-content {
+    padding: 32px 20px 24px;
   }
 }
 </style>

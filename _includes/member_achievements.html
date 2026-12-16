@@ -1,0 +1,80 @@
+{% comment %}
+  "Achievements" box for a member modal (students.md, alumni.md).
+  Built from _data/news.yml (participants) and _data/publications.yml (authors),
+  so nothing has to be written per person.
+
+    {% include member_achievements.html person=student %}
+
+  A person is matched by `name` plus any spellings listed under `aliases` in
+  _data/members.yml, for when papers or news spell the name differently
+  (e.g. "Hyunseo Koh" for "Hyunsuh Koh"). Paper-acceptance news (category
+  "Publication", whatever the title says) is skipped because the paper itself
+  is listed, and workshop awards are skipped under publications because the
+  award is listed as news.
+  All variables are prefixed ach_ because includes share the page's scope.
+{% endcomment %}
+{% assign ach_names = "" | split: "" | push: include.person.name %}
+{% for ach_alias in include.person.aliases %}
+  {% assign ach_names = ach_names | push: ach_alias %}
+{% endfor %}
+
+{% assign ach_news = "" | split: "" %}
+{% for ach_item in site.data.news.news %}
+  {% assign ach_hit = false %}
+  {% for ach_n in ach_names %}
+    {% if ach_item.participants contains ach_n %}{% assign ach_hit = true %}{% endif %}
+  {% endfor %}
+  {% if ach_hit %}
+    {% unless ach_item.category == "Publication" or ach_item.title contains "Paper Acceptance" %}
+      {% assign ach_year = ach_item.date | slice: 0, 4 %}
+      {% assign ach_text = ach_item.title | append: " (" | append: ach_year | append: ")" %}
+      {% assign ach_news = ach_news | push: ach_text %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+{% assign ach_pubs = "" | split: "" %}
+{% for ach_pub in site.data.publications.publications %}
+  {% assign ach_hit = false %}
+  {% for ach_n in ach_names %}
+    {% if ach_pub.authors contains ach_n %}{% assign ach_hit = true %}{% endif %}
+  {% endfor %}
+  {% if ach_hit %}
+    {% unless ach_pub.type == "workshop" and ach_pub.status == "award" %}
+      {% comment %} Drop a trailing two-digit year from venue_short (CVPR26 -> CVPR) since the full year follows. {% endcomment %}
+      {% assign ach_venue = ach_pub.venue_short | append: "" %}
+      {% assign ach_yy = ach_pub.year | append: "" | slice: 2, 2 %}
+      {% assign ach_tail = ach_venue | slice: -2, 2 %}
+      {% if ach_venue.size > 2 and ach_tail == ach_yy %}
+        {% assign ach_cut = ach_venue.size | minus: 2 %}
+        {% assign ach_venue = ach_venue | slice: 0, ach_cut %}
+      {% endif %}
+      {% assign ach_text = ach_pub.title | append: " - " | append: ach_venue | append: " " | append: ach_pub.year %}
+      {% assign ach_pubs = ach_pubs | push: ach_text %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+{% if ach_news.size > 0 or ach_pubs.size > 0 %}
+<div class="modal-achievements">
+  <strong>Achievements:</strong>
+
+  {% if ach_news.size > 0 %}
+  <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Awards & Activities</p>
+  <ul style="margin-top: 5px;">
+  {% for ach_line in ach_news %}
+    <li>{{ ach_line }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if ach_pubs.size > 0 %}
+  <p style="margin: 10px 0 5px 0; font-weight: 600; color: #6c757d; font-size: 0.9rem;">Publications</p>
+  <ul style="margin-top: 5px;">
+  {% for ach_line in ach_pubs %}
+    <li>{{ ach_line }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endif %}

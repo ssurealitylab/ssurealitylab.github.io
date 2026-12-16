@@ -270,6 +270,8 @@ def api_deploy_update(filename, data_path):
         if errors:
             return jsonify({"status": "error", "errors": errors})
         data = read_yaml(filename)
+        if filename == 'members':
+            new_value = keep_unsent_fields(data, data_path, new_value)
         set_at_path(data, data_path, new_value)
         editor = session.get('user_name', 'Anonymous')
         result = full_deploy(filename, data, f"Update {filename}/{data_path} (by {editor})")
@@ -277,6 +279,46 @@ def api_deploy_update(filename, data_path):
         return jsonify(result)
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)})
+
+
+def keep_unsent_fields(data, data_path, value):
+    """Merge an edited member over the stored one instead of replacing it.
+
+    The member/robot forms only send the fields they show, so a plain replace
+    silently dropped everything else on the entry: `joined`, `aliases` (other
+    spellings used by the Achievements box), a robot's `category` and the specs
+    the form has no field for (`reach`, `repeatability`), ...
+
+    Rules: a key the form sends wins, empty strings included, so clearing a
+    member field still clears it. A null removes the key (the robot form sends
+    an emptied spec as null). Nested dicts (`specs`) merge one level the same
+    way, and a dict left empty is removed. The stored entry is updated in place
+    so ruamel keeps its comments.
+    """
+    if not isinstance(value, dict):
+        return value
+    try:
+        old = resolve_path(data, data_path)
+    except Exception:
+        return value
+    if not isinstance(old, dict):
+        return value
+    _merge_into(old, value)
+    return old
+
+
+def _merge_into(old, new):
+    for k, v in new.items():
+        if v is None:
+            old.pop(k, None)
+        elif isinstance(v, dict):
+            if not isinstance(old.get(k), dict):
+                old[k] = {}
+            _merge_into(old[k], v)
+            if not old[k]:
+                del old[k]
+        else:
+            old[k] = v
 
 
 STUDENT_GROUPS = ('phd_students', 'ms_students', 'interns')
@@ -297,7 +339,8 @@ def stamp_joined(filename, data_path, value):
         return value
     # must be exactly students/<group>: alumni/former_interns also ends in
     # "interns", and retiring members already carry `period` instead
-    if data_path.strip('/') not in tuple('students/%s' % g for g in STUDENT_GROUPS):
+    # the CMS posts dotted paths (students.ms_students); accept slashes too
+    if data_path.strip('/').replace('.', '/') not in tuple('students/%s' % g for g in STUDENT_GROUPS):
         return value
     if 'joined' in value or 'period' in value:
         return value

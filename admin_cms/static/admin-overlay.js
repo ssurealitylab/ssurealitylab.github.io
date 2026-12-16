@@ -887,8 +887,11 @@ window._adminSaveRobot = async function(idx){
       payload:document.getElementById('af-rpayload').value.trim(),
     }
   };
-  Object.keys(d.specs).forEach(k=>{if(!d.specs[k])delete d.specs[k]});
-  if(!Object.keys(d.specs).length) delete d.specs;
+  // A new robot just leaves empty specs out. An edit sends an emptied field as
+  // null, which the server reads as "remove it"; specs the form has no field
+  // for (reach, repeatability, ...) are not sent and so are kept.
+  Object.keys(d.specs).forEach(k=>{if(!d.specs[k]){ if(idx>=0) d.specs[k]=null; else delete d.specs[k]; }});
+  if(idx<0 && !Object.keys(d.specs).length) delete d.specs;
   if(!d.name){ adminToast('Robot name is required','error'); return; }
 
   adminShowLoading('Saving...');

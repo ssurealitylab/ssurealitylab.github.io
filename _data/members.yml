@@ -351,12 +351,11 @@ alumni:
 
   - name: "Hyunjun Koh"
     name_ko: "고현준"
-    email: "soongsil.ai.24@gmail.com"
-    university: "CSW, Suwon University, B.S."
-    research: "Computer Vision, Deep Learning"
+    email: "perioe2025@gmail.com"
+    research: "Multimodal Learning, Vision-Language Models, 3D Scene Understanding"
     photo: "assets/img/members/hyunjun_kho.jpg"
-    github: ""
-    linkedin: ""
+    github: "https://hyunjun-koh.github.io/"
+    linkedin: "https://www.linkedin.com/in/hyunjun-koh-229004392/"
 
   former_interns:
   - name: "Jungyun Jang"

@@ -228,6 +228,16 @@ students:
     github: ""
     linkedin: "https://www.linkedin.com/in/ahinjung/"
 
+  - name: "Juyoung Heo"
+    name_ko: "허주영"
+    joined: "26.12"
+    email: "danieljheo@soongsil.ac.kr"
+    university: "AI Software Engineering, Soongsil University, B.S."
+    research: "Physical AI, AIoT Systems, Embedded AI"
+    photo: "assets/img/members/juyoung_heo.jpg"
+    github: "https://github.com/Bonvoyez"
+    linkedin: ""
+
 robots:
   description: "Research Robots"
   members:

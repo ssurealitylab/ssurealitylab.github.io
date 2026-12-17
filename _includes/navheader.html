@@ -226,23 +226,22 @@
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
   font-family: inherit;
   text-decoration: none;
-  /* Idle most of the cycle, then a short "I'm here" nudge.
-     9s, not the slider's 7s, so the two do not fall into step. */
-  animation: more-images-breathe 9s ease-in-out 2.5s infinite;
+  /* A breath every 2.5s: a short pause, then lift, glow and a quick sway. */
+  animation: more-images-breathe 2.5s ease-in-out 1s infinite;
 }
-/* The button sits still, then breathes once and sways briefly. */
+/* The button pauses, then breathes once and sways briefly. */
 @keyframes more-images-breathe {
-  0%, 80% {
+  0%, 48% {
     transform: translateY(0) scale(1) rotate(0deg);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
   }
-  85% {
+  61% {
     transform: translateY(-3px) scale(1.07) rotate(0deg);
     box-shadow: 0 8px 20px rgba(30, 58, 138, 0.26);
   }
-  89% { transform: translateY(-1px) scale(1.04) rotate(-2.2deg); }
-  93% { transform: translateY(-1px) scale(1.04) rotate(2.2deg); }
-  96% { transform: translateY(0) scale(1.01) rotate(-1deg); }
+  73% { transform: translateY(-1px) scale(1.04) rotate(-2.2deg); }
+  84% { transform: translateY(-1px) scale(1.04) rotate(2.2deg); }
+  92% { transform: translateY(0) scale(1.01) rotate(-1deg); }
   100% {
     transform: translateY(0) scale(1) rotate(0deg);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);

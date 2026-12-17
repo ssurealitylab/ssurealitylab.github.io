@@ -226,6 +226,31 @@
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
   font-family: inherit;
   text-decoration: none;
+  /* Idle most of the cycle, then a short "I'm here" nudge.
+     9s, not the slider's 7s, so the two do not fall into step. */
+  animation: more-images-breathe 9s ease-in-out 2.5s infinite;
+}
+/* The button sits still, then breathes once and sways briefly. */
+@keyframes more-images-breathe {
+  0%, 80% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  }
+  85% {
+    transform: translateY(-3px) scale(1.07) rotate(0deg);
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.26);
+  }
+  89% { transform: translateY(-1px) scale(1.04) rotate(-2.2deg); }
+  93% { transform: translateY(-1px) scale(1.04) rotate(2.2deg); }
+  96% { transform: translateY(0) scale(1.01) rotate(-1deg); }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  }
+}
+.more-images-btn:hover,
+.more-images-btn:focus-visible {
+  animation: none;
 }
 .more-images-btn:hover {
   background: #fff;
@@ -235,6 +260,9 @@
 .more-images-btn:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-images-btn { animation: none; }
 }
 @media (max-width: 640px) {
   .more-images-btn { bottom: 4px; right: 14px; padding: 6px 12px; font-size: 12px; }
